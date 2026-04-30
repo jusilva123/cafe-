@@ -1,0 +1,27 @@
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+# ⚠️ IMPORTANTE:
+# Você precisa baixar a fonte "Charm" (Google Fonts)
+# e colocar o arquivo .ttf na mesma pasta do código.
+# Nome do arquivo pode ser: Charm-Regular.ttf
+
+pdfmetrics.registerFont(TTFont('Charm', 'Charm-Regular.ttf'))
+
+texto = "cafe colonial do terceirão"
+
+arquivo = "cafe_colonial_terceirao.pdf"
+c = canvas.Canvas(arquivo, pagesize=A4)
+
+largura, altura = A4
+
+for letra in texto:
+    c.setFont("Charm", 260)  # letra bem grande e grossa
+    c.drawCentredString(largura/2, altura/2, letra.upper())
+    c.showPage()
+
+c.save()
+
+print("PDF criado com sucesso!")
